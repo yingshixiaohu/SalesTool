@@ -1,0 +1,112 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: sales-intel-postgres-prod
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - sales-intel-prod-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    container_name: sales-intel-redis-prod
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - sales-intel-prod-redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+  minio:
+    image: minio/minio:RELEASE.2025-04-22T22-12-26Z
+    container_name: sales-intel-minio-prod
+    restart: unless-stopped
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+    volumes:
+      - sales-intel-prod-miniodata:/data
+    ports:
+      - "${MINIO_API_PORT:-30090}:9000"
+      - "${MINIO_CONSOLE_PORT:-30091}:9001"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+  minio-init:
+    image: minio/mc:RELEASE.2025-04-16T18-13-26Z
+    container_name: sales-intel-minio-init-prod
+    depends_on:
+      minio:
+        condition: service_healthy
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        mc alias set local http://minio:9000 "$$MINIO_ROOT_USER" "$$MINIO_ROOT_PASSWORD"
+        mc mb --ignore-existing "local/$$MINIO_BUCKET"
+        mc anonymous set none "local/$$MINIO_BUCKET"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+      MINIO_BUCKET: ${MINIO_BUCKET}
+
+  backend:
+    build:
+      context: ./src/backend
+    container_name: sales-intel-backend-prod
+    restart: unless-stopped
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-prod}
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
+      SPRING_DATASOURCE_DRIVER: org.postgresql.Driver
+      SALES_INTEL_FILE_STORAGE_MODE: ${SALES_INTEL_FILE_STORAGE_MODE:-s3}
+      SALES_INTEL_FILE_STORAGE_ROOT: /app/runtime/exported-files
+      SALES_INTEL_FILE_STORAGE_S3_ENDPOINT: http://minio:9000
+      SALES_INTEL_FILE_STORAGE_S3_REGION: ${SALES_INTEL_FILE_STORAGE_S3_REGION:-us-east-1}
+      SALES_INTEL_FILE_STORAGE_S3_BUCKET: ${MINIO_BUCKET}
+      SALES_INTEL_FILE_STORAGE_S3_ACCESS_KEY: ${MINIO_ROOT_USER}
+      SALES_INTEL_FILE_STORAGE_S3_SECRET_KEY: ${MINIO_ROOT_PASSWORD}
+      SALES_INTEL_FILE_STORAGE_S3_PATH_STYLE: ${SALES_INTEL_FILE_STORAGE_S3_PATH_STYLE:-true}
+      SALES_INTEL_SOURCE_SEARCH_PROVIDER: ${SALES_INTEL_SOURCE_SEARCH_PROVIDER:-disabled}
+      SALES_INTEL_SOURCE_SEARCH_BING_API_KEY: ${SALES_INTEL_SOURCE_SEARCH_BING_API_KEY:-}
+      SALES_INTEL_SOURCE_SEARCH_GOOGLE_API_KEY: ${SALES_INTEL_SOURCE_SEARCH_GOOGLE_API_KEY:-}
+      SALES_INTEL_SOURCE_SEARCH_GOOGLE_CX: ${SALES_INTEL_SOURCE_SEARCH_GOOGLE_CX:-}
+    volumes:
+      - sales-intel-prod-files:/app/runtime/exported-files
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
+    ports:
+      - "${APP_PORT:-30080}:8088"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8088/api/health | grep UP"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  sales-intel-prod-pgdata:
+  sales-intel-prod-redisdata:
+  sales-intel-prod-miniodata:
+  sales-intel-prod-files:

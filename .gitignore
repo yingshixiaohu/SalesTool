@@ -1,0 +1,49 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build outputs
+dist/
+target/
+build/
+out/
+*.class
+*.jar
+*.war
+*.ear
+
+# Runtime data and exports
+data/
+exports/
+uploads/
+logs/
+*.log
+*.tmp
+*.temp
+
+# Local environment
+.env
+.env.*
+!.env.example
+application-local.yml
+application-local.yaml
+
+# Internal planning and agent artifacts
+docs/
+openspec/
+.codex/
+
+# Private implementation overlay. Keep commercial-only algorithms here.
+_private/
+private-core/
+**/private-core/
+
+# IDE and OS files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Nested upstream repository metadata should not become a git submodule.
+src/jeecgboot/upstream/.git/

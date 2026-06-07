@@ -1,0 +1,2227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sales Intel Suite - 产品原型</title>
+    <style>
+      :root {
+        --bg: #f4f6fa;
+        --surface: #ffffff;
+        --surface-2: #f8fafc;
+        --ink: #182233;
+        --text: #344054;
+        --muted: #687386;
+        --line: #d8e0ea;
+        --line-soft: #edf1f6;
+        --primary: #176c8f;
+        --primary-strong: #0c4f6a;
+        --teal: #0f8b79;
+        --green: #20865a;
+        --amber: #b7791f;
+        --red: #bd3b3b;
+        --indigo: #4f61a6;
+        --blue-soft: #e6f2f8;
+        --teal-soft: #e7f6f3;
+        --green-soft: #eaf7ef;
+        --amber-soft: #fff4dc;
+        --red-soft: #fff0ef;
+        --indigo-soft: #eef1ff;
+        --shadow: 0 16px 36px rgba(20, 33, 61, 0.08);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--ink);
+        font-family:
+          "Aptos",
+          "Segoe UI",
+          "PingFang SC",
+          "Microsoft YaHei",
+          sans-serif;
+        background:
+          linear-gradient(90deg, rgba(23, 108, 143, 0.045) 1px, transparent 1px),
+          linear-gradient(180deg, rgba(23, 108, 143, 0.045) 1px, transparent 1px),
+          linear-gradient(180deg, #f9fbfe 0%, var(--bg) 42%, #eef3f8 100%);
+        background-size: 28px 28px, 28px 28px, auto;
+        letter-spacing: 0;
+      }
+
+      button,
+      input,
+      textarea,
+      select {
+        font: inherit;
+      }
+
+      button {
+        cursor: pointer;
+      }
+
+      .app {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 236px minmax(0, 1fr);
+      }
+
+      .rail {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        padding: 18px 14px;
+        border-right: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(18px);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 8px 20px;
+      }
+
+      .mark {
+        width: 36px;
+        height: 36px;
+        display: grid;
+        place-items: center;
+        border-radius: 8px;
+        color: #fff;
+        font-weight: 800;
+        background: linear-gradient(135deg, var(--primary), var(--teal));
+      }
+
+      .brand strong {
+        display: block;
+        font-size: 15px;
+      }
+
+      .brand span {
+        display: block;
+        margin-top: 2px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .nav {
+        display: grid;
+        gap: 4px;
+        padding: 6px;
+      }
+
+      .nav button {
+        min-height: 40px;
+        width: 100%;
+        display: grid;
+        grid-template-columns: 24px 1fr auto;
+        align-items: center;
+        gap: 8px;
+        border: 0;
+        border-radius: 7px;
+        color: var(--text);
+        background: transparent;
+        text-align: left;
+      }
+
+      .nav button.active {
+        color: var(--primary-strong);
+        background: var(--blue-soft);
+        font-weight: 700;
+      }
+
+      .ico {
+        display: inline-grid;
+        place-items: center;
+        color: inherit;
+        font-size: 15px;
+      }
+
+      .count {
+        min-width: 24px;
+        padding: 2px 6px;
+        border-radius: 999px;
+        color: var(--primary-strong);
+        background: #d8edf5;
+        font-size: 11px;
+        text-align: center;
+      }
+
+      .rail-footer {
+        position: absolute;
+        left: 14px;
+        right: 14px;
+        bottom: 16px;
+        padding: 12px;
+        border: 1px solid var(--line-soft);
+        border-radius: 8px;
+        background: var(--surface-2);
+      }
+
+      .rail-footer strong {
+        display: block;
+        font-size: 12px;
+      }
+
+      .rail-footer span {
+        display: block;
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.5;
+      }
+
+      .main {
+        min-width: 0;
+        padding: 18px 22px 26px;
+      }
+
+      .topbar {
+        min-height: 62px;
+        display: grid;
+        grid-template-columns: minmax(280px, 1fr) auto;
+        align-items: center;
+        gap: 16px;
+        padding: 10px 0 14px;
+      }
+
+      .title h1 {
+        margin: 0;
+        font-size: 22px;
+        line-height: 1.2;
+      }
+
+      .title p {
+        margin: 6px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        min-height: 36px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        padding: 0 12px;
+        color: var(--text);
+        background: var(--surface);
+        box-shadow: 0 1px 0 rgba(16, 24, 40, 0.04);
+      }
+
+      .btn.primary {
+        border-color: var(--primary);
+        color: #fff;
+        background: var(--primary);
+      }
+
+      .btn.success {
+        border-color: var(--green);
+        color: #fff;
+        background: var(--green);
+      }
+
+      .btn.icon {
+        width: 36px;
+        padding: 0;
+        justify-content: center;
+      }
+
+      .tabs {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: rgba(255, 255, 255, 0.78);
+        box-shadow: 0 1px 1px rgba(16, 24, 40, 0.03);
+        overflow-x: auto;
+      }
+
+      .tabs button {
+        min-height: 34px;
+        border: 0;
+        border-radius: 7px;
+        padding: 0 12px;
+        color: var(--muted);
+        background: transparent;
+        white-space: nowrap;
+      }
+
+      .tabs button.active {
+        color: var(--primary-strong);
+        background: var(--blue-soft);
+        font-weight: 700;
+      }
+
+      .module-kicker {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 6px;
+        margin-bottom: 14px;
+      }
+
+      .module-kicker strong {
+        font-size: 13px;
+      }
+
+      .module-kicker span {
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .view {
+        display: none;
+        margin-top: 14px;
+      }
+
+      .view.active {
+        display: block;
+      }
+
+      .panel {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.96);
+        box-shadow: 0 1px 1px rgba(16, 24, 40, 0.03);
+        overflow: hidden;
+      }
+
+      .panel-head {
+        min-height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--line-soft);
+      }
+
+      .panel-head h2,
+      .panel-head h3 {
+        margin: 0;
+        font-size: 14px;
+      }
+
+      .panel-head span {
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .panel-body {
+        padding: 14px;
+      }
+
+      .stack {
+        display: grid;
+        gap: 12px;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 14px;
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: 304px minmax(420px, 1fr) 356px;
+        gap: 14px;
+        align-items: start;
+      }
+
+      .metric-strip {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+
+      .metric {
+        min-height: 84px;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--surface);
+      }
+
+      .metric span {
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .metric strong {
+        display: block;
+        margin-top: 8px;
+        font-size: 24px;
+        letter-spacing: 0;
+      }
+
+      .metric small {
+        display: block;
+        margin-top: 4px;
+        color: var(--green);
+        font-size: 12px;
+      }
+
+      .field {
+        display: grid;
+        gap: 7px;
+      }
+
+      .field label {
+        color: var(--text);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .field input,
+      .field textarea,
+      .field select {
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        padding: 9px 10px;
+        color: var(--ink);
+        background: var(--surface);
+        outline: none;
+      }
+
+      .field textarea {
+        min-height: 76px;
+        resize: vertical;
+        line-height: 1.5;
+      }
+
+      .field input:focus,
+      .field textarea:focus,
+      .field select:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(23, 108, 143, 0.12);
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 26px;
+        padding: 0 8px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        color: var(--text);
+        background: var(--surface);
+        font-size: 12px;
+      }
+
+      .chip.active {
+        border-color: #9ed2c9;
+        color: #0b685d;
+        background: var(--teal-soft);
+      }
+
+      .chip.warn {
+        border-color: #f0cf86;
+        color: #8a5b12;
+        background: var(--amber-soft);
+      }
+
+      .toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+
+      .search {
+        flex: 1;
+        min-width: 180px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        padding: 0 10px;
+        background: var(--surface);
+      }
+
+      .search input {
+        min-width: 0;
+        flex: 1;
+        border: 0;
+        outline: 0;
+        background: transparent;
+      }
+
+      .segment {
+        display: inline-flex;
+        padding: 3px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--surface-2);
+      }
+
+      .segment button {
+        min-height: 28px;
+        border: 0;
+        border-radius: 6px;
+        padding: 0 10px;
+        color: var(--muted);
+        background: transparent;
+        font-size: 12px;
+      }
+
+      .segment button.active {
+        color: var(--primary-strong);
+        background: var(--surface);
+        box-shadow: 0 1px 2px rgba(16, 24, 40, 0.08);
+      }
+
+      .pipeline {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .stage {
+        min-height: 116px;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--surface);
+      }
+
+      .stage h3 {
+        margin: 0;
+        font-size: 13px;
+      }
+
+      .stage strong {
+        display: block;
+        margin-top: 10px;
+        font-size: 24px;
+      }
+
+      .stage span {
+        display: block;
+        margin-top: 5px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .lead-list,
+      .quote-list,
+      .source-list {
+        display: grid;
+        gap: 8px;
+      }
+
+      .lead,
+      .quote-row,
+      .source-row,
+      .task-row,
+      .product-row {
+        display: grid;
+        gap: 10px;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--surface);
+      }
+
+      .lead {
+        grid-template-columns: 46px minmax(0, 1fr) auto;
+      }
+
+      .lead.selected,
+      .quote-row.selected {
+        border-color: rgba(23, 108, 143, 0.5);
+        box-shadow: inset 3px 0 0 var(--primary);
+      }
+
+      .score {
+        width: 46px;
+        height: 46px;
+        display: grid;
+        place-items: center;
+        border-radius: 8px;
+        color: var(--green);
+        background: var(--green-soft);
+        font-weight: 800;
+      }
+
+      .score.mid {
+        color: var(--amber);
+        background: var(--amber-soft);
+      }
+
+      .lead-title,
+      .row-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .lead-title strong,
+      .row-title strong {
+        font-size: 14px;
+      }
+
+      .tag {
+        min-height: 22px;
+        display: inline-flex;
+        align-items: center;
+        border-radius: 999px;
+        padding: 0 7px;
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .tag.buyer {
+        color: #0d5f43;
+        background: var(--green-soft);
+      }
+
+      .tag.partner {
+        color: #075d68;
+        background: var(--blue-soft);
+      }
+
+      .tag.review {
+        color: #8a5b12;
+        background: var(--amber-soft);
+      }
+
+      .tag.quote {
+        color: var(--indigo);
+        background: var(--indigo-soft);
+      }
+
+      .tag.auto {
+        color: var(--primary-strong);
+        background: var(--blue-soft);
+      }
+
+      .lead p,
+      .quote-row p,
+      .source-row p,
+      .task-row p,
+      .product-row p {
+        margin: 7px 0 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.45;
+      }
+
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 10px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .row-actions {
+        display: grid;
+        align-content: center;
+        gap: 6px;
+      }
+
+      .mini {
+        min-height: 30px;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        padding: 0 8px;
+        color: var(--text);
+        background: var(--surface);
+        font-size: 12px;
+      }
+
+      .mini.primary {
+        border-color: var(--primary);
+        color: #fff;
+        background: var(--primary);
+      }
+
+      .detail-title {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--line-soft);
+      }
+
+      .detail-title h2 {
+        margin: 0;
+        font-size: 18px;
+      }
+
+      .detail-title p {
+        margin: 7px 0 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.5;
+      }
+
+      .quality {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      .quality div {
+        min-height: 64px;
+        padding: 10px;
+        border: 1px solid var(--line-soft);
+        border-radius: 8px;
+        background: var(--surface-2);
+      }
+
+      .quality span {
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      .quality strong {
+        display: block;
+        margin-top: 6px;
+        font-size: 15px;
+      }
+
+      .section {
+        padding-top: 14px;
+      }
+
+      .section h3 {
+        margin: 0 0 10px;
+        font-size: 13px;
+      }
+
+      .evidence {
+        display: grid;
+        gap: 8px;
+      }
+
+      .evidence-item {
+        display: grid;
+        grid-template-columns: 28px minmax(0, 1fr);
+        gap: 10px;
+        padding: 10px;
+        border: 1px solid var(--line-soft);
+        border-radius: 8px;
+        background: var(--surface);
+      }
+
+      .evidence-item i {
+        width: 28px;
+        height: 28px;
+        display: grid;
+        place-items: center;
+        border-radius: 7px;
+        color: var(--primary-strong);
+        background: var(--blue-soft);
+        font-style: normal;
+      }
+
+      .evidence-item strong {
+        display: block;
+        font-size: 12px;
+      }
+
+      .evidence-item span {
+        display: block;
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.45;
+      }
+
+      .contact-line {
+        display: grid;
+        grid-template-columns: 26px minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 10px;
+        border: 1px solid var(--line-soft);
+        border-radius: 8px;
+        background: var(--surface);
+        font-size: 12px;
+      }
+
+      .contact-line b {
+        color: var(--text);
+        font-weight: 700;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .copy {
+        width: 28px;
+        height: 28px;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        color: var(--muted);
+        background: var(--surface);
+      }
+
+      .quote-layout {
+        display: grid;
+        grid-template-columns: minmax(420px, 1fr) 384px;
+        gap: 14px;
+        align-items: start;
+      }
+
+      .quote-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+      }
+
+      .quote-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+      }
+
+      .quote-table th,
+      .quote-table td {
+        padding: 10px 8px;
+        border-bottom: 1px solid var(--line-soft);
+        text-align: left;
+        vertical-align: middle;
+      }
+
+      .quote-table th {
+        color: var(--muted);
+        font-weight: 700;
+        background: var(--surface-2);
+      }
+
+      .quote-table input {
+        width: 100%;
+        min-width: 72px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 6px 7px;
+      }
+
+      .margin-box {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .margin-box div {
+        padding: 10px;
+        border: 1px solid var(--line-soft);
+        border-radius: 8px;
+        background: var(--surface-2);
+      }
+
+      .margin-box span {
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      .margin-box strong {
+        display: block;
+        margin-top: 6px;
+        font-size: 15px;
+      }
+
+      .draft {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--surface);
+        overflow: hidden;
+      }
+
+      .draft textarea {
+        width: 100%;
+        min-height: 126px;
+        border: 0;
+        padding: 11px;
+        color: var(--text);
+        resize: vertical;
+        outline: none;
+        line-height: 1.55;
+      }
+
+      .draft-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 8px 10px;
+        border-top: 1px solid var(--line-soft);
+        background: var(--surface-2);
+      }
+
+      .draft-foot span {
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .source-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: start;
+      }
+
+      .status {
+        align-self: start;
+        border-radius: 999px;
+        padding: 3px 7px;
+        color: var(--green);
+        background: var(--green-soft);
+        font-size: 11px;
+        font-weight: 800;
+      }
+
+      .status.testing {
+        color: var(--amber);
+        background: var(--amber-soft);
+      }
+
+      .status.risk {
+        color: var(--red);
+        background: var(--red-soft);
+      }
+
+      .product-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: start;
+      }
+
+      .empty-band {
+        min-height: 86px;
+        display: grid;
+        align-content: center;
+        gap: 5px;
+        padding: 14px;
+        border: 1px dashed #b9c6d6;
+        border-radius: 8px;
+        color: var(--muted);
+        background: rgba(255, 255, 255, 0.6);
+      }
+
+      .empty-band strong {
+        color: var(--text);
+        font-size: 13px;
+      }
+
+      .auto-quote-banner {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 12px;
+        align-items: center;
+        padding: 12px;
+        border: 1px solid #b8dbe7;
+        border-radius: 8px;
+        background: var(--blue-soft);
+      }
+
+      .auto-quote-banner strong {
+        display: block;
+        font-size: 14px;
+      }
+
+      .auto-quote-banner span {
+        display: block;
+        margin-top: 5px;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.45;
+      }
+
+      .drawer-mask {
+        position: fixed;
+        inset: 0;
+        z-index: 30;
+        display: none;
+        background: rgba(15, 23, 42, 0.32);
+      }
+
+      .drawer-mask.open {
+        display: block;
+      }
+
+      .drawer {
+        position: fixed;
+        top: 0;
+        right: 0;
+        z-index: 40;
+        width: min(520px, 100vw);
+        height: 100vh;
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        border-left: 1px solid var(--line);
+        background: var(--surface);
+        box-shadow: -20px 0 44px rgba(15, 23, 42, 0.16);
+        transform: translateX(104%);
+        transition: transform 180ms ease;
+      }
+
+      .drawer.open {
+        transform: translateX(0);
+      }
+
+      .drawer-head,
+      .drawer-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--line-soft);
+      }
+
+      .drawer-foot {
+        border-top: 1px solid var(--line-soft);
+        border-bottom: 0;
+      }
+
+      .drawer-head h2 {
+        margin: 0;
+        font-size: 16px;
+      }
+
+      .drawer-body {
+        min-height: 0;
+        overflow: auto;
+        padding: 16px;
+      }
+
+      .toast {
+        position: fixed;
+        right: 18px;
+        bottom: 18px;
+        z-index: 50;
+        display: none;
+        max-width: 360px;
+        padding: 12px 14px;
+        border: 1px solid #b8dbe7;
+        border-radius: 8px;
+        color: var(--primary-strong);
+        background: var(--blue-soft);
+        box-shadow: var(--shadow);
+        font-size: 13px;
+        line-height: 1.45;
+      }
+
+      .toast.show {
+        display: block;
+      }
+
+      .ai-layout {
+        display: grid;
+        grid-template-columns: 320px minmax(0, 1fr) 360px;
+        gap: 14px;
+        align-items: start;
+      }
+
+      .skill-card {
+        display: grid;
+        grid-template-columns: 34px minmax(0, 1fr) auto;
+        gap: 10px;
+        align-items: center;
+        padding: 11px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--surface);
+      }
+
+      .skill-card.active {
+        border-color: rgba(23, 108, 143, 0.5);
+        background: var(--blue-soft);
+      }
+
+      .skill-icon {
+        width: 34px;
+        height: 34px;
+        display: grid;
+        place-items: center;
+        border-radius: 8px;
+        color: var(--primary-strong);
+        background: var(--surface);
+        font-weight: 800;
+      }
+
+      .skill-card strong {
+        display: block;
+        font-size: 13px;
+      }
+
+      .skill-card span {
+        display: block;
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.35;
+      }
+
+      .ai-message {
+        display: grid;
+        gap: 10px;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--surface);
+      }
+
+      .ai-message h3 {
+        margin: 0;
+        font-size: 14px;
+      }
+
+      .ai-message p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.55;
+      }
+
+      .ai-result {
+        display: grid;
+        gap: 8px;
+      }
+
+      .ai-result-row {
+        display: grid;
+        grid-template-columns: 90px minmax(0, 1fr);
+        gap: 10px;
+        padding: 10px;
+        border: 1px solid var(--line-soft);
+        border-radius: 8px;
+        background: var(--surface-2);
+        font-size: 12px;
+      }
+
+      .ai-result-row strong {
+        color: var(--text);
+      }
+
+      .ai-result-row span {
+        color: var(--muted);
+        line-height: 1.45;
+      }
+
+      @media (max-width: 1240px) {
+        .grid-3,
+        .quote-layout,
+        .ai-layout {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .right-col {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 14px;
+        }
+      }
+
+      @media (max-width: 900px) {
+        .app {
+          grid-template-columns: 1fr;
+        }
+
+        .rail {
+          position: static;
+          height: auto;
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+        }
+
+        .rail-footer {
+          position: static;
+          margin-top: 12px;
+        }
+
+        .nav {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .nav button {
+          grid-template-columns: 1fr;
+          justify-items: center;
+          text-align: center;
+          padding: 8px 6px;
+        }
+
+        .count {
+          display: none;
+        }
+
+        .main {
+          padding: 14px;
+        }
+
+        .topbar,
+        .metric-strip,
+        .pipeline,
+        .grid-2,
+        .right-col,
+        .quality,
+        .margin-box,
+        .ai-result-row,
+        .auto-quote-banner {
+          grid-template-columns: 1fr;
+        }
+
+        .actions {
+          justify-content: flex-start;
+        }
+
+        .toolbar {
+          align-items: stretch;
+          flex-direction: column;
+        }
+
+        .lead {
+          grid-template-columns: 42px minmax(0, 1fr);
+        }
+
+        .row-actions {
+          grid-column: 1 / -1;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <aside class="rail">
+        <div class="brand">
+          <div class="mark">SI</div>
+          <div>
+            <strong>Sales Intel Suite</strong>
+            <span>Lead to quote workspace</span>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="主导航">
+          <button class="active" data-tab="overview"><span class="ico">⌘</span><span>销售总览</span><span class="count">8</span></button>
+          <button data-tab="lead"><span class="ico">⌕</span><span>自动获客</span><span class="count">24</span></button>
+          <button data-tab="quote"><span class="ico">▤</span><span>报价工作台</span><span class="count">11</span></button>
+          <button data-tab="library"><span class="ico">▦</span><span>产品库与源目录</span><span></span></button>
+          <button data-tab="records"><span class="ico">◷</span><span>记录与跟进</span><span class="count">19</span></button>
+          <button data-tab="ai"><span class="ico">✦</span><span>AI 助手</span><span class="count">6</span></button>
+        </nav>
+
+        <div class="rail-footer">
+          <strong>今日重点</strong>
+          <span>4 条高分线索可转报价，3 个询盘等待产品匹配，报价汇率已在 14:30 更新。</span>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="title">
+            <h1>销售智能工作台</h1>
+            <p>从公开源找客户，到产品匹配、利润测算、报价文本和 Excel 报价单输出，统一在一个工作流里处理。</p>
+          </div>
+          <div class="actions">
+            <button class="btn"><span>↻</span>刷新数据</button>
+            <button class="btn"><span>⇩</span>导出</button>
+            <button class="btn primary" data-action="open-inquiry"><span>＋</span>新建询盘</button>
+          </div>
+        </header>
+
+        <div class="module-kicker">
+          <div>
+            <strong id="moduleTitle">销售总览</strong>
+            <span id="moduleDesc">把线索、询盘、报价、产品库和跟进状态放在同一张运营桌面上。</span>
+          </div>
+          <div class="segment">
+            <button class="active">今天</button>
+            <button>本周</button>
+            <button>本月</button>
+          </div>
+        </div>
+
+        <section class="view active" id="overview">
+          <div class="metric-strip">
+            <div class="metric">
+              <span>高分线索</span>
+              <strong>24</strong>
+              <small>17 条有联系方式</small>
+            </div>
+            <div class="metric">
+              <span>待报价</span>
+              <strong>11</strong>
+              <small>3 条急单</small>
+            </div>
+            <div class="metric">
+              <span>本周报价额</span>
+              <strong>$86k</strong>
+              <small>目标价利润 18.6%</small>
+            </div>
+            <div class="metric">
+              <span>待跟进</span>
+              <strong>19</strong>
+              <small>5 条今天到期</small>
+            </div>
+          </div>
+
+          <div class="pipeline">
+            <div class="stage">
+              <h3>1. 找客户</h3>
+              <strong>184</strong>
+              <span>公开源扫描到的公司种子</span>
+            </div>
+            <div class="stage">
+              <h3>2. 识别线索</h3>
+              <strong>24</strong>
+              <span>通过买家角色和证据链过滤</span>
+            </div>
+            <div class="stage">
+              <h3>3. 转询盘</h3>
+              <strong>8</strong>
+              <span>已进入报价准备队列</span>
+            </div>
+            <div class="stage">
+              <h3>4. 报价跟进</h3>
+              <strong>19</strong>
+              <span>报价后等待客户反馈</span>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top: 14px">
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>今日优先事项</h2>
+                  <span>按成交概率和超时风险排序</span>
+                </div>
+              </div>
+              <div class="panel-body stack">
+                <div class="task-row">
+                  <div class="row-title">
+                    <strong>GulfNet Systems LLC</strong>
+                    <span class="tag buyer">高分线索</span>
+                  </div>
+                  <p>已补到项目询价入口，建议转入报价工作台并发送首触邮件。</p>
+                </div>
+                <div class="task-row">
+                  <div class="row-title">
+                    <strong>Al Noor Digital Projects</strong>
+                    <span class="tag quote">待报价</span>
+                  </div>
+                  <p>客户询价 24 台交换机，产品库命中 2 个型号，1 个型号需要人工确认。</p>
+                </div>
+                <div class="task-row">
+                  <div class="row-title">
+                    <strong>VectorLink Distribution</strong>
+                    <span class="tag partner">渠道</span>
+                  </div>
+                  <p>更适合渠道合作，建议发送可供货品牌和库存清单。</p>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>系统健康</h2>
+                  <span>源、产品库、汇率与模板状态</span>
+                </div>
+              </div>
+              <div class="panel-body stack">
+                <div class="source-row">
+                  <div>
+                    <div class="row-title"><strong>源目录刷新</strong><span class="tag buyer">正常</span></div>
+                    <p>34 个正式源已刷新，7 个候选源等待试抓。</p>
+                  </div>
+                  <span class="status">healthy</span>
+                </div>
+                <div class="source-row">
+                  <div>
+                    <div class="row-title"><strong>产品库版本</strong><span class="tag quote">2026.06.04</span></div>
+                    <p>最近导入 3,842 个 SKU，17 个待确认成本价。</p>
+                  </div>
+                  <span class="status testing">review</span>
+                </div>
+                <div class="source-row">
+                  <div>
+                    <div class="row-title"><strong>汇率快照</strong><span class="tag buyer">已更新</span></div>
+                    <p>USD/CNY 7.2412，AED/USD 0.2723，数据时间 14:30。</p>
+                  </div>
+                  <span class="status">fresh</span>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="lead">
+          <div class="grid-3">
+            <aside class="stack">
+              <section class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h2>获客条件</h2>
+                    <span>产品画像驱动选源</span>
+                  </div>
+                  <button class="btn icon" title="保存画像">✓</button>
+                </div>
+                <div class="panel-body stack">
+                  <div class="field">
+                    <label>我卖什么</label>
+                    <textarea>Network switches, routers, firewalls, telecom integration support</textarea>
+                  </div>
+                  <div class="grid-2">
+                    <div class="field">
+                      <label>目标国家</label>
+                      <select>
+                        <option>United Arab Emirates</option>
+                        <option>Saudi Arabia</option>
+                        <option>India</option>
+                        <option>Brazil</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label>搜索深度</label>
+                      <select>
+                        <option>标准 30</option>
+                        <option>深度 60</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label>买家角色</label>
+                    <div class="chips">
+                      <span class="chip active">System Integrator</span>
+                      <span class="chip active">Distributor</span>
+                      <span class="chip">Project Contractor</span>
+                      <span class="chip">IT Procurement</span>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label>项目场景</label>
+                    <div class="chips">
+                      <span class="chip active">Data center build</span>
+                      <span class="chip active">Campus network</span>
+                      <span class="chip">Government ICT</span>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label>排除对象</label>
+                    <div class="chips">
+                      <span class="chip warn">Manufacturer</span>
+                      <span class="chip warn">Consumer retail</span>
+                      <span class="chip warn">Recruitment only</span>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </aside>
+
+            <section>
+              <div class="metric-strip">
+                <div class="metric">
+                  <span>候选公司</span>
+                  <strong>184</strong>
+                  <small>+42 today</small>
+                </div>
+                <div class="metric">
+                  <span>高分线索</span>
+                  <strong>24</strong>
+                  <small>13% pass rate</small>
+                </div>
+                <div class="metric">
+                  <span>有联系方式</span>
+                  <strong>17</strong>
+                  <small>email / contact page</small>
+                </div>
+                <div class="metric">
+                  <span>可转报价</span>
+                  <strong>8</strong>
+                  <small>已识别产品需求</small>
+                </div>
+              </div>
+
+              <section class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h2>线索队列</h2>
+                    <span>按目标客户概率、证据完整度和可触达性排序</span>
+                  </div>
+                  <div class="segment">
+                    <button class="active">全部</button>
+                    <button>买家</button>
+                    <button>渠道</button>
+                    <button>复核</button>
+                  </div>
+                </div>
+                <div class="panel-body">
+                  <div class="toolbar">
+                    <label class="search">
+                      <span>⌕</span>
+                      <input value="network integrator UAE" aria-label="搜索线索" />
+                    </label>
+                    <button class="btn"><span>☷</span>筛选</button>
+                  </div>
+
+                  <div class="lead-list">
+                    <article class="lead selected">
+                      <div class="score">92</div>
+                      <div>
+                        <div class="lead-title">
+                          <strong>GulfNet Systems LLC</strong>
+                          <span class="tag buyer">target_buyer</span>
+                        </div>
+                        <p>ICT system integrator with enterprise network delivery and public contact entry. Multiple project signals match campus and security infrastructure.</p>
+                        <div class="meta">
+                          <span>UAE</span>
+                          <span>System Integrator</span>
+                          <span>3 evidence</span>
+                          <span>2 contacts</span>
+                        </div>
+                      </div>
+                      <div class="row-actions">
+                        <button class="mini">查看</button>
+                        <button class="mini primary" data-action="open-inquiry">转询盘</button>
+                      </div>
+                    </article>
+
+                    <article class="lead">
+                      <div class="score">86</div>
+                      <div>
+                        <div class="lead-title">
+                          <strong>Al Noor Digital Projects</strong>
+                          <span class="tag buyer">target_buyer</span>
+                        </div>
+                        <p>Project contractor profile mentions data center cabling, CCTV, access network and structured procurement contact.</p>
+                        <div class="meta">
+                          <span>Saudi Arabia</span>
+                          <span>Project Contractor</span>
+                          <span>4 evidence</span>
+                          <span>1 contact</span>
+                        </div>
+                      </div>
+                      <div class="row-actions">
+                        <button class="mini">查看</button>
+                        <button class="mini primary" data-action="open-inquiry">转询盘</button>
+                      </div>
+                    </article>
+
+                    <article class="lead">
+                      <div class="score mid">74</div>
+                      <div>
+                        <div class="lead-title">
+                          <strong>VectorLink Distribution</strong>
+                          <span class="tag partner">channel_partner</span>
+                        </div>
+                        <p>Regional distributor with network equipment category pages. Better as partner route than direct buyer.</p>
+                        <div class="meta">
+                          <span>India</span>
+                          <span>Distributor</span>
+                          <span>2 evidence</span>
+                          <span>3 contacts</span>
+                        </div>
+                      </div>
+                      <div class="row-actions">
+                        <button class="mini">查看</button>
+                        <button class="mini">加入触达</button>
+                      </div>
+                    </article>
+                  </div>
+                </div>
+              </section>
+            </section>
+
+            <aside class="right-col stack">
+              <section class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h2>线索详情</h2>
+                    <span>当前选中公司</span>
+                  </div>
+                  <button class="btn icon" title="打开官网">↗</button>
+                </div>
+                <div class="panel-body">
+                  <div class="detail-title">
+                    <div>
+                      <h2>GulfNet Systems LLC</h2>
+                      <p>UAE based ICT integrator. Website signals show network infrastructure, implementation services and enterprise support.</p>
+                    </div>
+                    <span class="tag buyer">92 high</span>
+                  </div>
+                  <div class="quality">
+                    <div><span>买家匹配</span><strong>High</strong></div>
+                    <div><span>联系方式</span><strong>Usable</strong></div>
+                    <div><span>噪音风险</span><strong>Low</strong></div>
+                  </div>
+                  <div class="section">
+                    <h3>证据链</h3>
+                    <div class="evidence">
+                      <div class="evidence-item"><i>1</i><div><strong>官网服务页</strong><span>Mentions LAN, firewall, routing and enterprise infrastructure implementation.</span></div></div>
+                      <div class="evidence-item"><i>2</i><div><strong>展会目录</strong><span>Listed under ICT integrators and project delivery partners for UAE market.</span></div></div>
+                      <div class="evidence-item"><i>3</i><div><strong>联系入口</strong><span>Public sales email and project inquiry form are available.</span></div></div>
+                    </div>
+                  </div>
+                  <div class="section stack">
+                    <h3>联系方式</h3>
+                    <div class="contact-line"><span>✉</span><b>sales@gulfnetsystems.example</b><button class="copy">⧉</button></div>
+                    <div class="contact-line"><span>⌁</span><b>/contact/project-inquiry</b><button class="copy">⧉</button></div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h3>源计划</h3>
+                    <span>自动匹配本次画像</span>
+                  </div>
+                </div>
+                <div class="panel-body source-list">
+                  <div class="source-row"><div><div class="row-title"><strong>UAE ICT Exhibitor Directory</strong></div><p>country + project scenario fit</p></div><span class="status">healthy</span></div>
+                  <div class="source-row"><div><div class="row-title"><strong>Global Partner Locator</strong></div><p>buyer role and product keyword fit</p></div><span class="status">healthy</span></div>
+                  <div class="source-row"><div><div class="row-title"><strong>Gulf procurement portal</strong></div><p>candidate source in test run</p></div><span class="status testing">testing</span></div>
+                </div>
+              </section>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="quote">
+          <div class="quote-layout">
+            <section class="stack">
+              <div class="auto-quote-banner">
+                <div>
+                  <strong>AI 自动报价建议已生成</strong>
+                  <span>系统已基于产品库命中项、报价规则、国家策略、实时汇率和历史利润生成三档价格。正式发出前仍需要人工确认，未命中成本的型号会被锁定为待询价。</span>
+                </div>
+                <button class="btn success" data-action="generate-quote"><span>✦</span>重新生成自动报价</button>
+              </div>
+
+              <div class="metric-strip" style="margin-top: 14px">
+                <div class="metric">
+                  <span>待处理询盘</span>
+                  <strong>11</strong>
+                  <small>3 urgent</small>
+                </div>
+                <div class="metric">
+                  <span>产品命中率</span>
+                  <strong>82%</strong>
+                  <small>9/11 matched</small>
+                </div>
+                <div class="metric">
+                  <span>平均利润</span>
+                  <strong>18.6%</strong>
+                  <small>target margin</small>
+                </div>
+                <div class="metric">
+                  <span>待询价</span>
+                  <strong>4</strong>
+                  <small>等待回价</small>
+                </div>
+              </div>
+
+              <section class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h2>报价队列</h2>
+                    <span>从线索、邮件、WhatsApp 或手动录入进入</span>
+                  </div>
+                  <div class="segment">
+                    <button class="active">待报价</button>
+                    <button>待询价</button>
+                    <button>已报价</button>
+                  </div>
+                </div>
+                <div class="panel-body quote-list">
+                  <article class="quote-row selected">
+                    <div>
+                      <div class="row-title">
+                        <strong>Al Noor Digital Projects</strong>
+                        <span class="tag quote">急单</span>
+                      </div>
+                      <p>Need 24 pcs enterprise switches, 6 pcs firewall, delivery to Riyadh project site.</p>
+                      <div class="meta">
+                        <span>Saudi Arabia</span>
+                        <span>来自自动获客</span>
+                        <span>截止 18:00</span>
+                        <span>产品命中 2/3</span>
+                      </div>
+                    </div>
+                    <div class="row-actions">
+                      <button class="mini primary" data-action="switch-quote">进入报价</button>
+                      <button class="mini">标记跟进</button>
+                    </div>
+                  </article>
+
+                  <article class="quote-row">
+                    <div>
+                      <div class="row-title">
+                        <strong>MenaTech Supply</strong>
+                        <span class="tag buyer">老客户</span>
+                      </div>
+                      <p>Asking price for Cisco compatible modules and Aruba access points.</p>
+                      <div class="meta">
+                        <span>UAE</span>
+                        <span>WhatsApp</span>
+                        <span>利润建议 16-22%</span>
+                      </div>
+                    </div>
+                    <div class="row-actions">
+                      <button class="mini">查看</button>
+                      <button class="mini" data-action="generate-quote">报价文本</button>
+                    </div>
+                  </article>
+                </div>
+              </section>
+
+              <section class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h2>报价明细</h2>
+                    <span>产品匹配、成本、汇率和利润一起核对</span>
+                  </div>
+                  <button class="btn"><span>⇩</span>导出报价单</button>
+                </div>
+                <div class="panel-body">
+                  <table class="quote-table">
+                    <thead>
+                      <tr>
+                        <th>型号</th>
+                        <th>数量</th>
+                        <th>成本 USD</th>
+                        <th>建议价</th>
+                        <th>利润</th>
+                        <th>状态</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>C9200L-24T-4G-E</td>
+                        <td><input value="24" /></td>
+                        <td><input value="412" /></td>
+                        <td><input value="489" /></td>
+                        <td>18.7%</td>
+                        <td><span class="tag auto">AI 建议</span></td>
+                      </tr>
+                      <tr>
+                        <td>FG-100F-BDL-950-12</td>
+                        <td><input value="6" /></td>
+                        <td><input value="1,220" /></td>
+                        <td><input value="1,465" /></td>
+                        <td>20.1%</td>
+                        <td><span class="tag auto">AI 建议</span></td>
+                      </tr>
+                      <tr>
+                        <td>SFP-10G-SR-S</td>
+                        <td><input value="48" /></td>
+                        <td><input value="待询价" /></td>
+                        <td><input value="--" /></td>
+                        <td>--</td>
+                        <td><span class="tag review">待询价</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            </section>
+
+            <aside class="stack">
+              <section class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h2>利润与汇率</h2>
+                    <span>报价前最后确认</span>
+                  </div>
+                </div>
+                <div class="panel-body stack">
+                  <div class="margin-box">
+                    <div><span>保守价</span><strong>$21,180</strong></div>
+                    <div><span>目标价</span><strong>$20,526</strong></div>
+                    <div><span>冲单价</span><strong>$19,780</strong></div>
+                  </div>
+                  <div class="margin-box">
+                    <div><span>USD/CNY</span><strong>7.2412</strong></div>
+                    <div><span>报价依据</span><strong>5 项</strong></div>
+                    <div><span>人工确认</span><strong>Required</strong></div>
+                  </div>
+                  <div class="empty-band">
+                    <strong>风险提示</strong>
+                    <span>第 3 个型号未命中成本，导出正式报价单前需要补价。</span>
+                  </div>
+                </div>
+              </section>
+
+              <section class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h2>报价文本</h2>
+                    <span>复制到 WhatsApp / 邮件前人工审核</span>
+                  </div>
+                </div>
+                <div class="panel-body">
+                  <div class="draft">
+                    <textarea>Hello, thanks for your inquiry. For the requested switches and firewall bundle, our target offer is USD 20,526 based on current availability. The SFP module price is still being confirmed and I can update you within 30 minutes.</textarea>
+                    <div class="draft-foot">
+                      <span>模板：英文简短报价 · 含待确认说明</span>
+                      <button class="mini primary" data-action="copy-quote">复制文本</button>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h2>报价输出</h2>
+                    <span>模板与留痕</span>
+                  </div>
+                </div>
+                <div class="panel-body stack">
+                  <button class="btn" data-action="export-quote"><span>▧</span>生成 Excel 报价单</button>
+                  <button class="btn" data-action="generate-quote"><span>✉</span>生成邮件草稿</button>
+                  <button class="btn" data-action="save-quote"><span>◷</span>保存报价记录</button>
+                </div>
+              </section>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="library">
+          <div class="grid-2">
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>产品库</h2>
+                  <span>个人销售维护自己的产品清单和价格版本</span>
+                </div>
+                <button class="btn primary"><span>⇧</span>导入 Excel</button>
+              </div>
+              <div class="panel-body stack">
+                <div class="toolbar">
+                  <label class="search"><span>⌕</span><input value="switch firewall sfp" /></label>
+                  <button class="btn"><span>☷</span>筛选</button>
+                </div>
+                <div class="product-row">
+                  <div>
+                    <div class="row-title"><strong>C9200L-24T-4G-E</strong><span class="tag buyer">Cisco</span></div>
+                    <p>成本 USD 412 · 参考售价 USD 489 · 库存 OK · 更新 2026-06-04</p>
+                  </div>
+                  <span class="status">active</span>
+                </div>
+                <div class="product-row">
+                  <div>
+                    <div class="row-title"><strong>FG-100F-BDL-950-12</strong><span class="tag buyer">Fortinet</span></div>
+                    <p>成本 USD 1,220 · 参考售价 USD 1,465 · 交期 3-5 天</p>
+                  </div>
+                  <span class="status">active</span>
+                </div>
+                <div class="product-row">
+                  <div>
+                    <div class="row-title"><strong>SFP-10G-SR-S</strong><span class="tag review">待补价</span></div>
+                    <p>来自询盘，暂未进入正式产品库，等待询价专员回价。</p>
+                  </div>
+                  <span class="status testing">review</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>源目录</h2>
+                  <span>正式源、候选源和周期刷新状态</span>
+                </div>
+                <button class="btn"><span>＋</span>发现新源</button>
+              </div>
+              <div class="panel-body source-list">
+                <div class="source-row">
+                  <div>
+                    <div class="row-title"><strong>UAE ICT Exhibitor Directory</strong><span class="tag buyer">正式源</span></div>
+                    <p>覆盖 UAE · 系统集成商 · 项目场景匹配 · 每周刷新</p>
+                  </div>
+                  <span class="status">healthy</span>
+                </div>
+                <div class="source-row">
+                  <div>
+                    <div class="row-title"><strong>Global Partner Locator</strong><span class="tag buyer">正式源</span></div>
+                    <p>全球覆盖 · 渠道和集成商识别 · 每两周刷新</p>
+                  </div>
+                  <span class="status">healthy</span>
+                </div>
+                <div class="source-row">
+                  <div>
+                    <div class="row-title"><strong>Gulf procurement portal</strong><span class="tag review">候选源</span></div>
+                    <p>试抓通过 2 次，仍需验证联系方式质量。</p>
+                  </div>
+                  <span class="status testing">testing</span>
+                </div>
+                <div class="source-row">
+                  <div>
+                    <div class="row-title"><strong>Old regional yellow page</strong><span class="tag review">暂停</span></div>
+                    <p>命中噪音较高，暂不参与自动获客。</p>
+                  </div>
+                  <span class="status risk">paused</span>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="records">
+          <div class="grid-2">
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>触达记录</h2>
+                  <span>线索、开发信和跟进状态</span>
+                </div>
+              </div>
+              <div class="panel-body stack">
+                <div class="task-row">
+                  <div class="row-title"><strong>GulfNet Systems LLC</strong><span class="tag buyer">已发送</span></div>
+                  <p>首封邮件已发送，使用 2 条证据链，计划 2 天后跟进。</p>
+                  <div class="meta"><span>2026-06-04 14:10</span><span>sales@gulfnetsystems.example</span></div>
+                </div>
+                <div class="task-row">
+                  <div class="row-title"><strong>VectorLink Distribution</strong><span class="tag partner">待发送</span></div>
+                  <p>渠道合作角度草稿已生成，等待人工确认。</p>
+                  <div class="meta"><span>今日</span><span>WhatsApp / Email</span></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>报价记录</h2>
+                  <span>价格、汇率、模板和输出内容可追溯</span>
+                </div>
+              </div>
+              <div class="panel-body stack">
+                <div class="task-row">
+                  <div class="row-title"><strong>Al Noor Digital Projects</strong><span class="tag quote">草稿</span></div>
+                  <p>报价总额 USD 20,526，利润 19.2%，1 个型号待询价。</p>
+                  <div class="meta"><span>汇率 7.2412</span><span>模板 EN-Short-v3</span><span>未导出</span></div>
+                </div>
+                <div class="task-row">
+                  <div class="row-title"><strong>MenaTech Supply</strong><span class="tag buyer">已报价</span></div>
+                  <p>报价总额 USD 8,420，利润 17.8%，已导出 Excel 并保存文本。</p>
+                  <div class="meta"><span>2026-06-03</span><span>Excel Quote v2</span><span>待跟进</span></div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="ai">
+          <div class="ai-layout">
+            <aside class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>AI Skills</h2>
+                  <span>基于 JeecgBoot AI 能力的业务技能入口</span>
+                </div>
+              </div>
+              <div class="panel-body stack">
+                <div class="skill-card active">
+                  <div class="skill-icon">Q</div>
+                  <div>
+                    <strong>报价建议</strong>
+                    <span>根据成本、国家、客户类型和历史报价生成三档价格建议。</span>
+                  </div>
+                  <span class="status">ready</span>
+                </div>
+                <div class="skill-card">
+                  <div class="skill-icon">R</div>
+                  <div>
+                    <strong>销售报表</strong>
+                    <span>一句话生成线索质量、报价转化、利润和跟进报表。</span>
+                  </div>
+                  <span class="status">ready</span>
+                </div>
+                <div class="skill-card">
+                  <div class="skill-icon">L</div>
+                  <div>
+                    <strong>线索解释</strong>
+                    <span>把证据链翻译成销售能判断的客户质量说明。</span>
+                  </div>
+                  <span class="status">ready</span>
+                </div>
+                <div class="skill-card">
+                  <div class="skill-icon">M</div>
+                  <div>
+                    <strong>开发信生成</strong>
+                    <span>根据产品、证据链和客户角色生成首触邮件或 WhatsApp 文案。</span>
+                  </div>
+                  <span class="status">ready</span>
+                </div>
+                <div class="skill-card">
+                  <div class="skill-icon">S</div>
+                  <div>
+                    <strong>源质量诊断</strong>
+                    <span>分析某个源为什么噪音高、覆盖少或联系方式质量差。</span>
+                  </div>
+                  <span class="status testing">beta</span>
+                </div>
+              </div>
+            </aside>
+
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>AI 报价副驾</h2>
+                  <span>销售最终确认，AI 只做计算、解释和草稿辅助</span>
+                </div>
+                <button class="btn primary"><span>▶</span>运行技能</button>
+              </div>
+              <div class="panel-body stack">
+                <div class="field">
+                  <label>输入指令</label>
+                  <textarea>帮我根据 Al Noor Digital Projects 这次询价生成报价建议。客户在沙特，项目急，数量不小，但其中 SFP 价格还没确认。给我保守价、目标价、冲单价，并说明风险。</textarea>
+                </div>
+
+                <div class="ai-message">
+                  <h3>AI 结果预览</h3>
+                  <p>已读取当前询盘、产品库命中项、汇率快照和报价规则。以下结果用于销售审核，不会自动发送给客户。</p>
+                  <div class="ai-result">
+                    <div class="ai-result-row">
+                      <strong>保守价</strong>
+                      <span>USD 21,180，适合客户预算不敏感或要求锁库存时使用，预计利润 22.3%。</span>
+                    </div>
+                    <div class="ai-result-row">
+                      <strong>目标价</strong>
+                      <span>USD 20,526，兼顾成交率和利润，建议作为默认报价，预计利润 19.2%。</span>
+                    </div>
+                    <div class="ai-result-row">
+                      <strong>冲单价</strong>
+                      <span>USD 19,780，适合客户强比价时使用，但 SFP 模块未确认前不要承诺最终价。</span>
+                    </div>
+                    <div class="ai-result-row">
+                      <strong>风险</strong>
+                      <span>第 3 个型号仍处于待询价，正式报价单应标注 subject to final confirmation。</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="draft">
+                  <textarea>Hello, based on current availability, our target offer for the requested switch and firewall bundle is USD 20,526. The SFP module pricing is still under confirmation, and I can update you shortly before issuing the final quotation sheet.</textarea>
+                  <div class="draft-foot">
+                    <span>AI 生成 · 英文简短报价 · 人工确认后复制</span>
+                    <button class="mini primary">复制报价文本</button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <aside class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>AI 能力范围</h2>
+                  <span>接入方式建议</span>
+                </div>
+              </div>
+              <div class="panel-body stack">
+                <div class="task-row">
+                  <div class="row-title"><strong>报表生成</strong><span class="tag buyer">高价值</span></div>
+                  <p>用自然语言生成线索转化、报价利润、客户跟进、源质量等报表。</p>
+                </div>
+                <div class="task-row">
+                  <div class="row-title"><strong>报价辅助</strong><span class="tag quote">核心</span></div>
+                  <p>结合产品库、报价规则、汇率和历史记录生成价格建议，但不替代人工审核。</p>
+                </div>
+                <div class="task-row">
+                  <div class="row-title"><strong>线索评分解释</strong><span class="tag buyer">核心</span></div>
+                  <p>把“为什么这个客户值得联系”讲清楚，减少泛名单噪音。</p>
+                </div>
+                <div class="task-row">
+                  <div class="row-title"><strong>知识库问答</strong><span class="tag partner">可扩展</span></div>
+                  <p>可接产品资料、报价规则、常见异议、品牌型号说明，辅助销售检索。</p>
+                </div>
+                <div class="empty-band">
+                  <strong>产品原则</strong>
+                  <span>AI 做建议、草稿、解释和报表，不做自动发信、不做无人审核报价。</span>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="drawer-mask" data-action="close-drawer"></div>
+    <aside class="drawer" aria-label="新建询盘抽屉">
+      <div class="drawer-head">
+        <div>
+          <h2>新建询盘</h2>
+          <span class="tag auto">可从高分线索转入</span>
+        </div>
+        <button class="btn icon" data-action="close-drawer">×</button>
+      </div>
+      <div class="drawer-body stack">
+        <div class="field">
+          <label>客户公司</label>
+          <input value="Al Noor Digital Projects" />
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label>国家/地区</label>
+            <input value="Saudi Arabia" />
+          </div>
+          <div class="field">
+            <label>来源</label>
+            <select>
+              <option>自动获客转入</option>
+              <option>WhatsApp</option>
+              <option>Email</option>
+              <option>Alibaba RFQ</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label>询价内容</label>
+          <textarea>Need 24 pcs enterprise switches, 6 pcs firewall, delivery to Riyadh project site. Please quote best price and lead time.</textarea>
+        </div>
+        <div class="field">
+          <label>系统识别结果</label>
+          <div class="chips">
+            <span class="chip active">C9200L-24T-4G-E × 24</span>
+            <span class="chip active">FG-100F-BDL-950-12 × 6</span>
+            <span class="chip warn">SFP-10G-SR-S 待询价</span>
+          </div>
+        </div>
+        <div class="empty-band">
+          <strong>保存后会发生什么</strong>
+          <span>询盘进入报价工作台，命中的产品自动带入成本和建议价，未命中的型号进入待询价队列。</span>
+        </div>
+      </div>
+      <div class="drawer-foot">
+        <button class="btn" data-action="close-drawer">取消</button>
+        <button class="btn primary" data-action="create-inquiry">保存并进入报价</button>
+      </div>
+    </aside>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+      const tabs = document.querySelectorAll(".nav button[data-tab]");
+      const views = document.querySelectorAll(".view");
+      const moduleTitle = document.querySelector("#moduleTitle");
+      const moduleDesc = document.querySelector("#moduleDesc");
+      const drawer = document.querySelector(".drawer");
+      const drawerMask = document.querySelector(".drawer-mask");
+      const toast = document.querySelector("#toast");
+
+      const moduleCopy = {
+        overview: ["销售总览", "把线索、询盘、报价、产品库和跟进状态放在同一张运营桌面上。"],
+        lead: ["自动获客", "根据产品画像、买家角色、项目场景和国家自动选择源，并输出带证据链的潜在客户。"],
+        quote: ["报价工作台", "处理询盘、产品匹配、汇率利润、报价文本和 Excel 报价单输出。"],
+        library: ["产品库与源目录", "维护个人产品库、价格版本、正式源、候选源和周期刷新状态。"],
+        records: ["记录与跟进", "沉淀触达记录、报价记录、跟进计划和可追溯证据。"],
+        ai: ["AI 助手", "把 JeecgBoot AI 能力用于报表生成、报价建议、线索解释和销售文案。"],
+      };
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const target = tab.dataset.tab;
+
+          switchModule(target);
+        });
+      });
+
+      function switchModule(target) {
+        tabs.forEach((item) => item.classList.toggle("active", item.dataset.tab === target));
+        views.forEach((view) => view.classList.toggle("active", view.id === target));
+
+        if (target && moduleCopy[target]) {
+          moduleTitle.textContent = moduleCopy[target][0];
+          moduleDesc.textContent = moduleCopy[target][1];
+        }
+      }
+
+      function openDrawer() {
+        drawer.classList.add("open");
+        drawerMask.classList.add("open");
+      }
+
+      function closeDrawer() {
+        drawer.classList.remove("open");
+        drawerMask.classList.remove("open");
+      }
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("show");
+        window.clearTimeout(showToast.timer);
+        showToast.timer = window.setTimeout(() => toast.classList.remove("show"), 2600);
+      }
+
+      document.addEventListener("click", (event) => {
+        const actionTarget = event.target.closest("[data-action]");
+        if (!actionTarget) return;
+
+        const action = actionTarget.dataset.action;
+
+        if (action === "open-inquiry") {
+          openDrawer();
+        }
+
+        if (action === "close-drawer") {
+          closeDrawer();
+        }
+
+        if (action === "create-inquiry") {
+          closeDrawer();
+          switchModule("quote");
+          showToast("询盘已创建，并进入报价工作台。AI 自动报价建议已基于产品库、汇率和报价规则生成。");
+        }
+
+        if (action === "switch-quote") {
+          switchModule("quote");
+          showToast("已进入报价工作台。蓝色 AI 建议标签表示系统自动生成的报价项，仍需人工确认。");
+        }
+
+        if (action === "generate-quote") {
+          switchModule("quote");
+          showToast("AI 自动报价已重新生成：保守价、目标价、冲单价和风险说明已更新。");
+        }
+
+        if (action === "copy-quote") {
+          showToast("报价文本已复制到剪贴板的交互将在正式版本接入，这里先展示操作反馈。");
+        }
+
+        if (action === "export-quote") {
+          showToast("Excel 报价单已生成草稿。正式版本会下载文件并保存报价记录。");
+        }
+
+        if (action === "save-quote") {
+          showToast("报价记录已保存：包含时间、汇率、模板、AI 建议版本和人工确认状态。");
+        }
+      });
+    </script>
+  </body>
+</html>

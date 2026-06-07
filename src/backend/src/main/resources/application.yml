@@ -1,0 +1,37 @@
+server:
+  port: 8088
+
+spring:
+  application:
+    name: sales-intel-suite-api
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/sales_intel}
+    username: ${SPRING_DATASOURCE_USERNAME:sales_intel}
+    password: ${SPRING_DATASOURCE_PASSWORD:sales_intel}
+    driver-class-name: ${SPRING_DATASOURCE_DRIVER:org.postgresql.Driver}
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8
+
+sales-intel:
+  demo-token: "Bearer demo-token"
+  file-storage:
+    mode: ${SALES_INTEL_FILE_STORAGE_MODE:database}
+    root: ${SALES_INTEL_FILE_STORAGE_ROOT:./runtime/exported-files}
+    s3:
+      endpoint: ${SALES_INTEL_FILE_STORAGE_S3_ENDPOINT:}
+      region: ${SALES_INTEL_FILE_STORAGE_S3_REGION:us-east-1}
+      bucket: ${SALES_INTEL_FILE_STORAGE_S3_BUCKET:sales-intel-files}
+      access-key: ${SALES_INTEL_FILE_STORAGE_S3_ACCESS_KEY:}
+      secret-key: ${SALES_INTEL_FILE_STORAGE_S3_SECRET_KEY:}
+      path-style: ${SALES_INTEL_FILE_STORAGE_S3_PATH_STYLE:true}
+  source-search:
+    provider: ${SALES_INTEL_SOURCE_SEARCH_PROVIDER:disabled}
+    bing:
+      endpoint: ${SALES_INTEL_SOURCE_SEARCH_BING_ENDPOINT:https://api.bing.microsoft.com/v7.0/search}
+      api-key: ${SALES_INTEL_SOURCE_SEARCH_BING_API_KEY:}
+    google:
+      endpoint: ${SALES_INTEL_SOURCE_SEARCH_GOOGLE_ENDPOINT:https://www.googleapis.com/customsearch/v1}
+      api-key: ${SALES_INTEL_SOURCE_SEARCH_GOOGLE_API_KEY:}
+      cx: ${SALES_INTEL_SOURCE_SEARCH_GOOGLE_CX:}
