@@ -1,5 +1,11 @@
 # Sales Intel Suite
 
+## 视频演示
+
+[![Sales Intel Suite 完整操作演示](assets/demo/sales-intel-full-operation-preview.png)](https://github.com/yingshixiaohu/SalesTool/blob/main/assets/demo/sales-intel-full-operation-demo.mp4)
+
+点击上方预览图，或打开 [GitHub 播放页](https://github.com/yingshixiaohu/SalesTool/blob/main/assets/demo/sales-intel-full-operation-demo.mp4) / [直接 MP4](https://github.com/yingshixiaohu/SalesTool/raw/main/assets/demo/sales-intel-full-operation-demo.mp4)。视频时长 82 秒，覆盖自动获客、线索转询盘、报价工作台、Excel 导出、AI 辅助、系统设置、产品库与源目录、记录跟进和用户权限。
+
 **作品名称：Sales Intel Suite 销售智能套件**
 
 **一句话介绍：**面向外贸和网络销售小团队的私有化销售效率工具，帮助销售从公开线索发现、客户证据判断、询盘处理到辅助报价形成一条可复核的工作流。
